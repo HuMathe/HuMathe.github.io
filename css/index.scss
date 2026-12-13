@@ -56,7 +56,7 @@ a {
 .masthead {
   display: grid;
   // Shrink the portrait first to keep the bio's line length stable.
-  grid-template-columns: minmax(0, 1fr) clamp(168px, 100% - ($measure - $portrait-width), $portrait-width);
+  grid-template-columns: minmax(0, 1fr) clamp(168px, calc(100% - #{$measure - $portrait-width}), $portrait-width);
   grid-template-areas: "title photo" "body photo";
   column-gap: 36px;
   padding: 72px 0 40px;

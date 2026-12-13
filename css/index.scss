@@ -17,6 +17,7 @@ $distinction: #9a2b2b;
 $rule: #dfe1e4;
 
 $measure: 820px;
+$portrait-width: 240px;
 $figure-w: 220px;
 $gap: 32px;
 
@@ -54,19 +55,21 @@ a {
 // ---------- Masthead ----------
 .masthead {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 168px;
+  // Shrink the portrait first to keep the bio's line length stable.
+  grid-template-columns: minmax(0, 1fr) clamp(168px, 100% - ($measure - $portrait-width), $portrait-width);
   grid-template-areas: "title photo" "body photo";
-  column-gap: 56px;
+  column-gap: 36px;
   padding: 72px 0 40px;
   border-bottom: 1px solid $rule;
 }
 .masthead-title { grid-area: title; }
 .portrait {
   grid-area: photo;
-  width: 168px; height: 168px;
-  object-fit: cover;
+  align-self: start;
+  width: 100%;
+  height: auto;
   margin-top: 6px;
-  border-radius: 8%; // ~14px at 168px, scales down with the mobile sizes
+  border-radius: 12px;
 }
 .masthead-body { grid-area: body; }
 
@@ -202,8 +205,8 @@ h1 {
 // ---------- Responsive ----------
 @media (max-width: 760px) {
   .page { width: calc(100% - 48px); }
-  .masthead { grid-template-columns: minmax(0, 1fr) 128px; column-gap: 32px; padding-top: 48px; }
-  .portrait { width: 128px; height: 128px; }
+  .masthead { column-gap: 32px; padding-top: 48px; }
+  .portrait { border-radius: 9px; }
   h1 { font-size: 36px; }
   .pub, .entry { grid-template-columns: 160px minmax(0, 1fr); column-gap: 24px; }
 }
@@ -212,12 +215,12 @@ h1 {
   body { font-size: 16px; }
   .page { width: calc(100% - 32px); }
   .masthead {
-    grid-template-columns: minmax(0, 1fr) 88px;
+    grid-template-columns: minmax(0, 1fr) clamp(88px, 26vw, 112px);
     grid-template-areas: "title photo" "body body";
     column-gap: 18px;
     padding: 36px 0 32px;
   }
-  .portrait { width: 88px; height: 88px; margin-top: 2px; }
+  .portrait { margin-top: 2px; border-radius: 6px; }
   h1 { font-size: 30px; }
   .name-zh { display: block; margin: 4px 0 0; font-size: 20px; }
   .affiliation { margin-top: 8px; font-size: 15px; }

@@ -34,6 +34,8 @@ body {
   font-kerning: normal;
 }
 p, h1, h2, h3, dl, dd { margin: 0; }
+p, dd { text-wrap: pretty; }
+.affiliation, .notice { text-wrap: balance; }
 img { display: block; max-width: 100%; }
 em { font-style: italic; }
 strong { font-weight: 600; }
@@ -93,6 +95,7 @@ h1 {
 .bio {
   margin-top: 26px;
   p + p { margin-top: 12px; }
+  .person, .school { white-space: nowrap; }
   a {
     text-decoration: underline;
     text-decoration-color: rgba($link, 0.3);

@@ -33,8 +33,8 @@ cp /tmp/derong-public-cv/resume-public.pdf files/derong-jin-cv.pdf
 ```
 
 Review both rendered pages before replacing the public PDF. Keep the phone
-number and SonoWorld+ out of this version. SonoWorld4D is labeled only
-`Under Review`; the ICLR 2027 reviewer entry in Academic Service is retained.
+number and SonoWorld+ out of this version. Keep conference details consistent
+across the homepage, the CV publication list and the research experience section.
 
 # License
 <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-sa/4.0/88x31.png" /></a><br />This work is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 International License</a>.
